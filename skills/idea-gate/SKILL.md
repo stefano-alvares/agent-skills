@@ -1,6 +1,6 @@
 ---
 name: idea-gate
-description: "Gate a new idea before any code gets written — six forcing questions, a seven-dimension scorecard, and a build / narrow / shelve verdict. Use when Stefano floats a new project, app, tool, or game; when he asks 'should I build this', 'is this worth doing', 'validate this idea'; or when a half-started project needs a keep-or-kill call. Run BEFORE plan-forge: it plans work, this decides whether the work should exist."
+description: "Gate a new idea before any code gets written — six forcing questions, a seven-dimension scorecard, and a build / narrow / shelve verdict. Use when Stefano floats a new project, app, tool, or game; when he asks 'should I build this', 'is this worth doing', 'validate this idea'; when a half-started project needs a keep-or-kill call; or when the idea is a change to the dev system itself (a new skill, agent, tool, profile or harness). Run BEFORE plan-forge: it plans work, this decides whether the work should exist."
 ---
 
 # Idea Gate
@@ -15,7 +15,8 @@ Load `brutal-honesty` alongside this if the pull toward agreement shows up.
 saved when asked — Step 5). If the idea passes, the next step is `plan-forge`, not a build.
 
 **Do not reopen an already authorized build.** If Stefano has already decided to build it and said so, this
-gate does not apply; the question is closed.
+gate does not apply; the question is closed. One exception: System mode (below) still asks its first question
+once, records the answer, and then the work goes ahead. It is his call.
 
 ## Step 0: Mode
 
@@ -24,6 +25,10 @@ Ask which this is, because two dimensions change meaning:
 - **Commercial** — client work, or something meant to earn. Full scorecard as written.
 - **Personal** — a tool for himself, a game, a learning project. "Willingness to pay" becomes
   "will you still use this in a month", "market size" becomes "who else has this problem".
+
+- **System** — a change to the dev system itself: a skill, an agent, a tool, a profile, a harness, a rule in
+  `CORE.md`. Skip Steps 1 to 4 and run "System mode" below. Why it exists: by 29 Nov 2026, four of eleven
+  ledger lines were work on the system, and "he already decided" let each one through.
 
 If the voice-profile skill has a saved profile, read it; otherwise skip this step. When a profile is used,
 write the output in that voice; the verdict itself stays blunt regardless.
@@ -100,6 +105,26 @@ dimension scoring 1 or 2 is usually the whole answer. Name it.
 
 Cross-check the total against the six answers. If most answers were vague but the score came
 out high, the score is wrong. Re-score.
+
+## System mode
+
+Three questions, one at a time. Look up what you can before you ask (the ledger, the batch files, the logs).
+
+1. **Which client batch does this unblock this week?** A named batch in a named repo. "It will help later" and
+   "all of them" are not answers.
+2. **What did the lack of it cost in the last batch?** A ledger line, a batch-file log entry or a correction of
+   his, with the date. No evidence means the problem is a guess.
+3. **What is the version that takes under an hour?** A rule in the skill that owns it, a line in a check, a
+   script. A new skill, agent or harness is the last option, never the first.
+
+Verdict, stated first:
+- **Do it now**: a named batch and dated evidence. Do the under-an-hour version, inside that batch.
+- **Park it**: no named batch, or no evidence. Write one line in `~/.agents/docs/crew/parked.md` (date, the
+  idea, what would unpark it) and go back to the client work.
+- **Intake**: it is someone else's skill or tool. `skill-intake` judges the candidate; this mode only decided
+  that the time is worth spending.
+
+Steps 5 and 6 apply as written.
 
 ## Step 5: File it
 

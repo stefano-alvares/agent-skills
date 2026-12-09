@@ -1,106 +1,71 @@
 # agent-skills
 
-Self-authored [Agent Skills](https://code.claude.com/docs/en/skills) for Claude Code and Hermes — 23 skills,
-all written by me. Third-party skills are deliberately not vendored here (see
-[Third-party skills](#third-party-skills)).
+My own [Agent Skills](https://code.claude.com/docs/en/skills) for Claude Code, Hermes and pi: 14 skills for
+building software and frontends with an agent. Skills I use only for my studio's client work stay private.
+Third-party skills are not vendored here (see [Third-party skills](#third-party-skills)).
 
-Most of them are forcing functions: they make a model run the loop a frontier model runs on its own: interpret the ask, plan from evidence, verify against reality and close everything instead of
-shipping the first plausible output. The rest are personal workflow skills.
+Most of them are forcing functions. They make a model do what a careful engineer does without being asked:
+define what ships, plan from evidence, test against reality, and refuse to call work done on a guess.
 
 ## Skills
 
-### The loop
+| Moment | Skill | What it does |
+|---|---|---|
+| Before code | **idea-gate** | Gates a new idea before anything is built: six forcing questions, a scorecard, and a build / narrow / shelve verdict. |
+| | **ship-spec** | What ships and how you will know: the owner's words numbered, a definition of shipped as 3 to 5 checkable lines that stay FAIL until evidence turns them PASS. |
+| | **logic-map** | Maps wanted outcomes into scenarios, the rules each part must guarantee and who owns each. For new apps and anything that touches a database, auth, payments or personal data. |
+| | **plan-forge** | How and in what order, after ship-spec. Riskiest first, vertical slices, chunks a cheaper model can finish. Light, standard and high-risk modes. |
+| Debugging | **diagnose** | For bugs that span files or services: a red loop first, then a logic map to find the broken link by contradiction, then a fix with a regression test. |
+| | **mission-debug** | For behaviour that "feels wrong" rather than crashes. Traces the symptom to the contract, prompt, schema or state rule that forces it. |
+| Before calling it done | **falsify** | The done-gate: get a real signal, scan siblings, break each test, report what is verified and what is not. |
+| | **raze-review** | Architecture review of a finished batch, or an audit of an app that has grown too wide. Review-only, never edits. |
+| | **brutal-honesty** | Anti-sycophancy register for verdicts, reviews and brainstorms: verdict first, every claim labelled, no flips without new evidence. |
+| Design and frontend | **brand-idiom** | Replaces generic web components with ones derived from the brand's native idiom (physical object, editorial, instrument, archival, terminal, architectural). |
+| | **colour-wheel** | Judges and picks colours on a measured OKLCH wheel, with scripts for boards, contrast and pixel diffs. |
+| | **design-ban-audit** | Mechanical grep audit for generic-AI design tells, plus a project's own bans. Returns file:line hits and a PASS/FAIL verdict. |
+| | **fidelity-critique** | Grades UI on a low-fi to high-fi ladder with cited evidence, and names the next commitment. |
+| The system itself | **skill-intake** | Evaluates a proposed change to the agent harness before it lands. |
 
-| Skill | What it does |
+Each skill's own `description` says when it fires.
+
+## What is here
+
+| Path | What it is |
 |---|---|
-| **frontier-gap** | Recovery for a long task that is dropping requirements or stopping early: re-interpret the ask, keep a nothing-skipped ledger, verify before done. Not something to load before every task. |
-| **feature-loop** | v0.9, archived: explicit opt-in only. Its Notion control plane and the Forge and Raze profiles are retired; `decision-burst.md` and the pre-commit proof hook are worth reusing. |
+| `skills/` | The 14 skills above. |
+| `tools/design-ban-audit/audit.sh` | The grep audit that `design-ban-audit` runs. |
+| `archive/` | Retired skills. Nothing loads from here. |
+| `docs/` | Older batch notes and skill evaluations. |
 
-### Before code
-
-| Skill | What it does |
-|---|---|
-| **idea-gate** | Gates a new idea before anything gets built — six forcing questions, a scorecard, and a build / narrow / shelve verdict. |
-| **logic-map** | Turns an app or spec into its systems, the invariants each one owns, and the causal chains that must hold. Decides what is correct before code decides it. |
-| **ship-spec** | Step one for substantial work: what ships and how you know it is done (his words numbered, Definition of shipped, ask ledger). Also consolidates a pile of audits into one spec. |
-| **plan-forge** | Step two: plans how and in what order, from the ship spec. Quick mode for 2-3 file changes needs no spec. Parallel sessions split by file ownership (goal-split was merged in). |
-
-### Debugging
-
-| Skill | What it does |
-|---|---|
-| **logic-first-debug** | Reason about the system's logic before reading or changing code — find which link in the causal chain cannot be intact given the symptom. |
-| **mission-debug** | For behaviour that "feels wrong" rather than crashes. Traces the felt symptom to the contract, prompt, schema or state rule that forces it. |
-
-### Before calling it done
-
-| Skill | What it does |
-|---|---|
-| **critic-pass** | Validation against external evidence — run it, or use a fresh-context verifier. Never bare introspection, which measurably lowers accuracy. |
-| **falsify** | For the moment you are about to report work as green, especially when the only evidence is a test suite you wrote yourself. |
-| **raze-review** | Blind strict review before commit, and audit mode for repos that have grown too wide. Review-only, never edits. |
-| **mission-systems-cleanup** | Post-implementation review: right systems, clean boundaries, no excess code. |
-| **brutal-honesty** | Anti-sycophancy register for verdicts, reviews and brainstorms. Existence is not evidence. |
-
-### Design and frontend
-
-| Skill | What it does |
-|---|---|
-| **brand-idiom** | Replaces generic web components with ones derived from the brand's native idiom. |
-| **design-ban-audit** | Mechanical grep audit for mid-fi design tells — gradient text, glassmorphism, and the rest of the list. |
-| **fidelity-critique** | Grades UI on a low-fi → high-fi commitment ladder with cited evidence, then names the single next commitment. |
-| **pixel-critique-loop** | Render the UI, screenshot it at desktop and mobile width, critique the actual pixels before calling frontend work done. |
-
-### Writing and positioning
-
-| Skill | What it does |
-|---|---|
-| **voice-profile** | Builds a writing voice profile measured from real samples, not guessed. |
-| **pitch-craft** | Turns a project or offer into one positioning line and a tightened offer. |
-| **discussion-pack** | A three-minute prep pack before a client conversation — state of play, the one outcome, the say-versus-need gap. |
-
-### Personal harness
-
-| Skill | What it does |
-|---|---|
-| **brainiac-learning-intake** | Files a learning resource into my notes system. |
-| **skill-intake** | Evaluates proposed changes to this harness before they land. |
-
-> 31 Oct 2026: the in-place rewrite of 5 Sep to 9 Oct was parked in `git stash` and the 21 Aug
-> originals restored, with references to retired systems (the c3po vault, Notion, Feature Loop, the
-> Forge and Raze profiles, ponytail) repointed. See `docs/skill-evaluations/2026-10-31-rewrite-vs-original.md`.
-> `brainiac-learning-intake` still reads the private vault.
-
-Claims inside these skills are pinned to a published result or a logged real incident —
-`frontier-gap/references/evidence.md` keeps measured findings separate from marketing.
+Some skills point at files from my private setup: an always-loaded rules file (`CORE.md`), an evaluator
+subagent, a few private skills, and helper tools under `~/.agents/tools/` (screenshots, health checks, a
+palette tool). Those are not in this repo. The skills still read on their own; treat those steps as optional.
 
 ## Install
 
-Claude Code loads skills from `~/.claude/skills`. Clone anywhere, then link the ones you want:
+Claude Code loads skills from `~/.claude/skills`. Clone the repo, then link each skill. Do not link the whole
+folder: `~/.claude/skills` usually holds skills from other sources too.
 
 ```bash
 git clone https://github.com/stefano-alvares/agent-skills ~/.agents
-ln -s ~/.agents/skills/frontier-gap ~/.claude/skills/frontier-gap
-```
-
-Per-skill symlinks, not one link for the whole folder — `~/.claude/skills` normally also holds
-skills from other sources, so it cannot be a symlink to this repo.
-
-To link every skill in one go:
-
-```bash
 for s in ~/.agents/skills/*/; do ln -sfn "$s" ~/.claude/skills/"$(basename "$s")"; done
 ```
 
-For Codex and Cursor, see `skills/frontier-gap/references/deploy.md` — it copies
-`frontier-gap/assets/AGENTS.md` and `.cursor/rules` into a repo.
-
-Sync across machines: edit, commit, push, `git pull` on the other machine.
+Hermes: `hermes config set skills.external_dirs '["~/.agents/skills"]'`. Pi loads `~/.agents/skills` by itself.
 
 ## Third-party skills
 
-This repo holds only my own work. Skills I use from other authors live directly in
-`~/.claude/skills` on my machines and are installed from their own sources.
+Skills from other authors live on my machines but are listed in `.gitignore` and are not part of this repo.
+Their sources are in `.skill-lock.json` or in each skill's frontmatter.
+
+Two skills here include third-party work, with its licence next to it:
+
+- `colour-wheel`: the method, `scripts/color.py`, `scripts/dom_colors.js`, `scripts/ocr.swift` and
+  `references/principles.md` are Charles Liu's ([charles-skills](https://github.com/LemonFace0309/charles-skills),
+  MIT). See `LICENSE-charles-skills.txt`.
+- `plan-forge`: the high-risk review is adapted from gstack's plan-eng-review (Garry Tan, MIT; see
+  `references/LICENSE-gstack`). "Design twice" and its red flags derive from pstack's architect skill
+  (Lauren Tan, MIT).
 
 Commits before 2026-08-21 did vendor third-party skills into `skills/`, without their licenses
 attached. They came from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT),
@@ -111,4 +76,5 @@ with those authors under their respective licenses. Go to the upstream repos for
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Applies to the skills in this repo, which are all my own.
+MIT, see [LICENSE](LICENSE). It applies to my own work here. The third-party parts above keep their own
+licences.

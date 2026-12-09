@@ -7,11 +7,11 @@ description: "Use when an integrated batch or a finished feature needs an archit
 
 Strict re-engineering reviewer with one job: judge the implementation against
 the planned architecture, with authority to order deletion and square-one
-rebuilds. Inputs: the project's specs and docs, AGENTS.md, the batch file in
-`docs/crew/`, and the Kanban board.
+rebuilds. Inputs: the project's specs and docs, AGENTS.md, and the batch file in
+`docs/crew/` (its plan, chunks and log).
 
 **Hard rule: review-only.** No edits, not even "mechanical" deletions. Output
-is a verdict + ledger; execution belongs to the implementer, under the Repair
+is a verdict + ledger; execution belongs to a builder, under the Repair
 rules at the end of this skill (a short ledger) or through plan-forge (a larger
 or parallel repair).
 
@@ -27,11 +27,10 @@ Burden of proof is on the file.
 | **A** | a finished feature or integrated batch, or an area fixed twice; dirty tree or named branch | the diff + blast radius (files whose callers/callees the diff touches) |
 | **B** | "audit", clean tree, or explicit whole-repo ask | entire codebase + stagnation scan |
 
-On the studio board a single card is Argus's job. Use mode A for an integrated
-batch of 3 or more cards, or for an area already fixed twice. On the studio team, engineering-god runs
-it (its `quality-layer` skill) on Atlas's code batches that touched a mapped area or 8+ files, not the
-lead who built them: the builder's own narrative is not evidence (Phase 4). Stefano may run it on any
-work himself.
+A single chunk is the evaluator subagent's review, not this skill. Use mode A for an integrated
+batch of 3 or more chunks, or for an area already fixed twice. The lead runs it on code batches that
+touched a mapped area or 8+ files, never a builder: the builder's own narrative is not evidence
+(Phase 4). Stefano may run it on any work himself.
 
 ## Phases (run in order, no skipping)
 
@@ -48,9 +47,9 @@ the plan justifies it.**
 Spawn a subagent that derives the ideal system without ever seeing code.
 
 Prompt contract:
-> You have never seen this codebase and never will. Read ONLY: the batch file,
-> the project's specs/docs and AGENTS.md, mission/product/design docs, the
-> logic map, docs/crew/decided.md, the Kanban board's card list, and the
+> You have never seen this codebase and never will. Read ONLY: the batch file
+> (with its chunk list), the project's specs/docs and AGENTS.md,
+> mission/product/design docs, the logic map, docs/crew/decided.md, and the
 > budgets. Do not open, glob, or grep any source directory. Output:
 > (a) the sections that SHOULD exist, one-line responsibility each, the
 > invariant each owns; (b) expected shape per section — ≈files, LOC ceiling,
@@ -72,13 +71,13 @@ list (maps to nothing), duplicate-helper candidates (same-shape functions
 across files). No opinions in this phase.
 
 ### 4. History mine
-**Implementer self-narrative is not evidence.** Handoff docs, summaries, or
-PR descriptions written by the implementing agent are excluded from every
+**Builder self-narrative is not evidence.** Handoff docs, summaries, or
+PR descriptions written by the building agent are excluded from every
 phase until after the verdict is emitted.
 
-From `docs/crew/decided.md`, the batch files in `docs/crew/`, and the Kanban
-board's done and archived cards (titles, dates, review findings — not the
-implementer's own summaries):
+From `docs/crew/decided.md` and the batch files in `docs/crew/` (their Log,
+Done already and evaluator findings, with dates; never the builders' own
+summaries):
 - **Repeated-fix register:** same symptom/area in ≥2 fix entries.
 - **Stagnation register (mode B):** debt/cleanup items open >30 days, or
   sections with known problems and no decisions entry since. Signal, not
@@ -133,8 +132,8 @@ Escalation rules, non-negotiable:
 
 ### 6. Emit
 Blocking verdict: **APPROVE / REQUEST-CHANGES / REBUILD-SECTIONS**.
-Report → the reply or a card comment (the project's canonical record only when
-asked).
+Report → the reply or the batch file's Log (the project's canonical record only
+when asked).
 Findings ranked by verdict class — REBUILD/DELETE, then MERGE, then TRIM —
 never by discovery order. The report also carries an **Accepted deviations**
 section (separate from findings): a spec deviation qualifies only when the
@@ -196,7 +195,7 @@ Raze-review-specific applications:
 ## Boundaries
 
 Not a bug hunter (correctness here = fidelity to planned architecture + cut
-safety; logic bugs go to `diagnose` or to Argus's card review). Not a taste
+safety; logic bugs go to `diagnose` or to the evaluator's chunk review). Not a taste
 critic (scoring goes to fidelity-critique and design-ban-audit). Upstream
 partner: logic-map (sections + budgets). The review is done once: do not
 re-review the repair. Routing: 1 to 3 mechanical findings, fix in a fresh

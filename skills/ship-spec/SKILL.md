@@ -5,7 +5,7 @@ description: >-
   feature, redesign, cleanup or repair wave; or when audits, reviews and findings have piled up on one
   system with little shipped ("tie these together", "ship this once and for all", "it's been too long").
   Defines what ships and how he will know it is done; plan-forge then plans how and in what order. Skip
-  for a clear single-path fix or plan-forge's quick mode.
+  for a small change (CORE.md: 1 to 3 files, one obvious design).
 ---
 
 # Ship Spec
@@ -70,18 +70,9 @@ the system needs `raze-review`, not another document.
 ## 7. Hand off
 
 If he asked for the spec to review, stop and show it: the mission, the Definition of shipped and the
-Needs-your-call list first. A new app, site or process, or a big feature (checkout, payments, auth,
-personal data, a database, 8+ code files, or a new user-facing flow): `logic-map` next. It turns the spec
-into scenarios on a map, and his OK on the map and the Needs-your-call list come in one round. Otherwise
+Needs-your-call list first. When the work needs a logic map (`logic-map` says when, and owns the gate),
+it comes next: his OK on the map and the Needs-your-call list come in one round. Otherwise
 continue into `plan-forge` in the same turn; it reads this section and does not redo it.
 
-## Red flags
-
-| Thought | Reality |
-|---|---|
-| "The doc says it's still open" | Probe it. Docs drift; the system is the evidence. |
-| "I'll summarise the request" | Verbatim and numbered. A summary drops asks. |
-| "Done means the code is written" | Done is what he clicks or runs. Write those lines first. |
-| "This ask is awkward, leave it open" | TASK, DONE, DEFERRED or REFUTED. Open limbo is banned. |
-| "The metric drops if we do the honest task" | His decision, named in the task's gate. Never softened silently. |
-| "I'll put the plan in the spec" | Order, files and steps belong to plan-forge. The spec is what and when, not how. |
+A metric that would drop if the honest task is done is his decision, named in the task's gate, never
+softened silently.

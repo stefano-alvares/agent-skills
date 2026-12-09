@@ -12,6 +12,15 @@ The output is a verdict, not an admiration summary. Do not install, copy, or ena
 The harness here means Claude Code and Hermes skills in ~/.agents (shared), plus per-profile Hermes skills.
 Do not run an intake for a routine authorized repair, explanation, or configuration edit.
 
+## Whole-harness audit
+
+Sections 1 to 7 judge one candidate. To rate, redesign or simplify the whole dev system, follow
+`references/harness-audit.md` (probe commands, asset inventory, design principles with their evidence).
+A change across every repo (hooks, retired branches, stray checkout folders, moving a `.git`) follows
+`references/repo-sweep.md`. Removing a retired system from every store (profiles, skills, backups, Claude
+Code history, claude-mem, cloud copies) follows `references/system-purge.md`. Prefer subtraction: every always-on plugin injector, overlapping skill and
+reference to a retired agent is a routing decision the model can get wrong.
+
 ## 1. Capture the candidate
 
 Record:
@@ -65,6 +74,9 @@ Load `brutal-honesty` only when judging Stefano's own idea. If the evidence is t
 ## 4. Try to disprove it
 
 Load `falsify` for any implementation or quality claim. Name:
+- for a prompt-, skill- or SOUL-based system, the runtime it actually gets: the model each entry point runs
+  on, everything else injected into its context (persona, memory, other skills), and every writer that can
+  change its rules (background review, curator, other sessions). A verdict on the text alone is UNVERIFIED;
 - the one observation that would prove the claim wrong;
 - the dependency most likely to fail in Stefano's environment;
 - the capability it would duplicate or conflict with;

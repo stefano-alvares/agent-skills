@@ -7,62 +7,71 @@ description: Use when UI/CSS work is about to be called done, or when auditing a
 
 1. Read `docs/crew/bans.md` and `DESIGN.md`. They add to or override the defaults below: permitted tokens,
    ratified exceptions, bans the project already made.
-2. Turn each ban in `bans.md` into a grep where it is greppable (a class, property, colour, word, character).
-   Run it with the defaults. List the bans you cannot grep as manual checks.
-3. Run the defaults. A raw match is a candidate; set it aside only if it is in a comment, a permitted token,
+2. Run the defaults with the script below.
+3. Turn each ban in `bans.md` into a grep where it is greppable (a class, property, colour, word, character)
+   and run it over the same folders. List the bans you cannot grep as manual checks.
+4. Read the hits. A raw match is a candidate; set it aside only if it is in a comment, a permitted token,
    a functional border, or a ratified exception. Every other hit is a finding: fix it or justify it in one
    line. Zero silent passes.
 
-Whole-repo mode (below) is Atlas's once-per-round audit on the integrated preview. Reviewing a card? Use
-Review mode at the end instead.
+Whole-repo mode (below) is the lead's once-per-round audit on the integrated preview. Reviewing one builder
+subagent's chunk? Use Review mode at the end instead.
 
 ```bash
-# search the source dirs plus root-level source files, or the repo root if none exist (bash and zsh)
-DIRS=$(for d in src app components pages styles lib public; do [ -d "$d" ] && echo "$d"; done); ROOTF=$(find . -maxdepth 1 -type f \( -name '*.css' -o -name '*.scss' -o -name '*.html' -o -name '*.astro' -o -name '*.js' -o -name '*.mjs' -o -name '*.tsx' \) | sed 's#^\./##'); SCOPE=$(printf '%s\n%s\n' "$DIRS" "$ROOTF" | grep -v '^$'); SCOPE=${SCOPE:-.}
-g() { printf '%s\n' "$SCOPE" | while read -r d; do grep -rnE --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=dist --exclude-dir=build --exclude-dir=out --exclude-dir=coverage --exclude-dir=.vercel --exclude-dir=.turbo --exclude-dir=.crew --exclude-dir=.git "$@" "$d"; done; }
-
-g 'background-clip: ?text|bg-clip-text' --include=\*.{css,scss,astro,tsx,jsx,html}                  # gradient text
-g 'backdrop-filter|backdrop-blur' --include=\*.{css,scss,astro,tsx,jsx,html}                         # glassmorphism
-g 'transition:.*\b(height|width|top|left|margin|padding)\b' --include=\*.{css,scss}   # layout animation
-g 'transition-all|transition: ?all' --include=\*.{css,scss,astro,tsx,jsx,html}                       # animate-everything
-g 'border(-(top|right|bottom|left))?(-width)?[[:space:]]*:[[:space:]]*[2-9]px' --include=\*.{css,scss}  # decorative thick borders
-g '#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|oklch\(' --include=\*.{css,scss} | grep -v 'tokens\|variables'  # raw colours
-g 'h-screen|100vh' --include=\*.{css,scss,astro,tsx,jsx,html}                                        # use min-h-[100dvh]
-g "addEventListener\(['\"]scroll['\"]|onScroll" --include=\*.{js,jsx,ts,tsx,astro}   # scroll listeners
-g "$(printf '\342\200\224')" --include=\*.{tsx,jsx,html,md,mdx}   # em dashes (U+2014) in copy
+~/.agents/tools/design-ban-audit/audit.sh <repo>            # every default ban, hits grouped by rule
+~/.agents/tools/design-ban-audit/audit.sh --count <repo>    # one "<rule> <count>" line per rule
 ```
 
-Em dashes count only where a visitor can see them: drop hits in comments, docs and tests.
+The script holds the patterns (gradient text, glassmorphism, layout animation, `transition: all`, thick borders,
+raw colours outside the tokens file, `100vh`, scroll pace, em dashes, AI-tell copy, emoji, hover-scale and loops,
+accessibility overlays, `clip-path` rounding). It is the one copy: add or change a default ban there, not here.
+It searches `src app components pages styles lib public` plus root-level source files, or the repo root if
+none exist. `--strict` exits 1 on any candidate, for a project that wants the audit inside `npm run check`.
+Glassmorphism is allowed on overlays above scrolling content (sticky nav, sheet, modal) with text contrast
+checked on the busiest content beneath; it is a finding on static cards. ScrollTrigger and plain scroll
+listeners are fine.
 
-Manual checks (not greppable): generic shadows with no design intent, default font stacks where a face was
-specced, spacing off the project's scale.
+Em dashes count only where a visitor can see them: drop hits in comments, docs and tests. The em-dash ban is house
+style (Stefano's call, kept 16 Nov 2026), not an evidence-based rule; report it as style.
 
-This audit reads source only. Pair it with a real render check (on Hermes: `node ~/.hermes/tools/shots/shots.cjs`;
-in Claude Code: a browser screenshot at desktop and phone width).
+Pill check (manual): pill-radius buttons are allowed; pill badges, tags and "NEW" eyebrow chips are findings.
+
+Button and radius check (manual, studio rule, Stefano 24 Nov 2026): every button has a radius above 0 and a tuned
+shadow at rest (layered, ink-tinted, not pure black); its hover lifts with a larger, softer shadow under
+`@media (hover: hover)`, and reduced motion drops the lift. Cards and in-layout images have rounded corners;
+full-bleed media meeting the viewport edge is exempt. A flat or square button, a button with no hover lift, or a
+square in-layout image is a finding. A lift-and-shadow hover on a card is still a finding unless the project
+allows it. The script's `clip-round` rule finds rounding by clip-path, which cuts the element's own focus ring
+(a finding on any focusable element).
+
+Manual checks (not greppable): font-weight changing on hover, ease-in on entrances, mixed icon sets,
+motion that runs on its own past 5 seconds, generic shadows with no design intent, default font stacks where a face was
+specced, spacing off the project's scale, nested radius (inner = outer minus padding), unthemed browser
+surfaces (selection, focus rings, tabular numerals), and the rest of the AI-tells list in
+`premium-site-standard` `references/page-rules.md`.
+
+This audit reads source only. Pair it with a real render check at desktop and phone width:
+`node ~/.agents/tools/shots/shots.cjs <url> <out> <routes>`, or a browser screenshot.
 
 Output: one line per hit, `file:line - rule - violation or justification`. Then the verdict: PASS (every hit
-fixed or justified) or FAIL (list the violations). Use UNVERIFIED only when the files cannot be read. A
-reviewer returns PASS or the single top finding.
+fixed or justified) or FAIL (list the violations). Use UNVERIFIED only when the files cannot be read. The
+evaluator folds the hits into its ranked findings (`~/.agents/agents/evaluator.md`).
 
-When review catches a new mid-fi tell, a reviewer proposes the new ban line in its return (under Later); the
-builder or Atlas adds it to the project's `docs/crew/bans.md`, and to this list if it applies to every site.
+When review catches a new mid-fi tell, the reviewing subagent proposes the new ban line in its return; the
+lead adds it to the project's `docs/crew/bans.md`, and to this list if it applies to every site.
 
-## Review mode (scoped to a card)
-
-When reviewing a card, a hit counts only on an ADDED line of the card's diff (the core test is
-`git diff -U0 <base>...HEAD -- . | grep -E '^\+' | grep -E '<pattern>'`, plus untracked files from
-`git ls-files -o --exclude-standard`). Pre-existing hits go under Later with a count (whole-repo hits minus
-review-mode hits), never as the gating finding. Run the whole-repo count first, before switching to the
-diff-scoped form. Whole-repo mode stays for Atlas's once-per-round audit on the integrated preview.
-Read-only: only `git diff` and `git ls-files` run.
-
-Set `BASE` to the card's base ref, run this block (it replaces `g` and adds the file:line), then run the
-same `g` rule lines from the whole-repo block. It also counts uncommitted edits to tracked files. Review
-mode excludes `md` and `mdx` from the em-dash check: run that line with `--include=\*.{tsx,jsx,html}` only.
+## Review mode (scoped to a chunk)
 
 ```bash
-BASE=${BASE:?set BASE to the card base ref}; SKIP='^([^:]*/)?(node_modules|\.next|dist|build|out|coverage|\.vercel|\.turbo|\.crew|\.git)/'
-D() { git diff -U0 --no-prefix --no-color "$@"; }
-added() { { D "$BASE"...HEAD -- .; D HEAD -- .; git ls-files -o --exclude-standard | grep -vE "$SKIP" | while read -r f; do D --no-index -- /dev/null "$f"; done; } | awk '/^diff /{h=0; next} /^@@/{h=1; split($3,a,","); n=substr(a[1],2)+0; next} !h && /^\+\+\+ /{f=substr($0,5); next} h && /^\+/{print f":"n":"substr($0,2); n++}'; }
-g() { local pat=$1 ex= a; shift; for a in "$@"; do case $a in --include=*) ex="$ex|${a##*.}";; esac; done; added | grep -vE "$SKIP" | grep -E "^[^:]*\.(${ex#|}):[0-9]+:.*($pat)"; }
+~/.agents/tools/design-ban-audit/audit.sh --base <chunk base ref> <repo>
 ```
+
+When reviewing a builder's chunk, a hit counts only on an ADDED line since the chunk's base ref (the save-point
+commit it started from), plus uncommitted edits and untracked files. Pre-existing hits go under Later with a
+count (whole-repo count minus review-mode count, from two `--count` runs), never as the gating finding. Run the
+whole-repo count first. Review mode leaves `md` and `mdx` out of the em-dash check. Read-only: only `git diff`
+and `git ls-files` run.
+
+Until 29 Nov 2026 the review-mode block in this file dropped the three case-insensitive rules (scroll pace,
+AI-tell copy, accessibility overlays): its `g` took `-i` as the pattern. A chunk review from before that date
+did not check them.

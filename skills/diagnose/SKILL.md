@@ -17,19 +17,20 @@ evidence; the map tells you which two files to read instead of eight.
 Skip this skill for a bug with one obvious local cause (a typo, a stack trace naming the exact wrong
 line): fix it, run the check, done.
 
-**Read-only role.** A reviewer builds the red loop, adds instrumentation and runs bisect only in a
-scratch clone (`cp -cR <repo> ~/.hermes/profiles/reviewer/cache/scratch/diag-<card>`), never in the repo
-under review, and reports the fault and the proposed fix as text.
+**Read-only role.** A checker or evaluator subagent builds the red loop, adds instrumentation and runs
+bisect only in a scratch clone (`cp -cR <repo> "$TMPDIR/diag-<slug>"`), never in the repo under review,
+and reports the fault and the proposed fix as text.
 
 ## 0. Start from the scenario (mapped projects)
 
 If the project has `docs/crew/scenarios.json`, find the scenario the symptom breaks and run
-`node ~/.hermes/tools/scenarios/scenarios.mjs check <root> <id> --no-save` (read-only: it writes nothing).
+`node ~/.agents/tools/scenarios/scenarios.mjs check <root> <id> --no-save` (read-only: it writes nothing).
 Its `want` and `expected` are the desired output; its steps are the chain, so the map in step 3 is half
 built already; the first failing step, when probes exist, is your first bracket. A scenario that says met
 while the symptom exists means its check does not cross the broken link: walk its steps against the code.
-No scenario covers the symptom: that is a finding for `logic-map`. After the fix, whoever owns the batch
-(not a reviewer, not a card that does not own the file) re-runs `check` and `sync` so the map shows it met.
+No scenario covers the symptom: that is a finding for `logic-map`. After the fix, the lead, who owns the
+batch (not a read-only subagent, not a builder that does not own the file), re-runs `check` and `sync` so
+the map shows it met.
 
 ## 1. Build a red loop
 
@@ -48,8 +49,8 @@ reproduction rate (loop 100 times, add stress) until it is debuggable.
 is red-capable, deterministic (or a pinned high rate), fast and runnable unattended.
 
 If you cannot build one, stop and say so: list what you tried and ask for access, a captured artefact
-(HAR, log, recording) or permission to instrument. A Kanban worker blocks the card with that request. No
-red loop, no hypotheses.
+(HAR, log, recording) or permission to instrument. A builder subagent stops and returns that request to
+the lead. No red loop, no hypotheses.
 
 ## 2. Reproduce and minimise
 
@@ -59,8 +60,8 @@ remaining element is load-bearing.
 
 ## 3. Map the logic
 
-If the project already has a `## Logic map` (the `logic-map` skill writes one), read it and check it is
-not older than the code it describes. Otherwise write one now, from contracts (docs, types, tests,
+If the project already has a logic map (`docs/crew/scenarios.json`, written by the `logic-map` skill), read
+it and check it is not older than the code it describes. Otherwise write one now, from contracts (docs, types, tests,
 names), not from the implementation:
 
 ```
@@ -111,7 +112,7 @@ Performance: measure a baseline first (timing harness, profiler, query plan), th
 | A link that holds too late | Fix the ordering or trigger, not the value |
 
 Grep the link's other consumers before editing. Write the regression test before the fix at a seam
-that exercises the real bug pattern; on a board card, only where the card's `Test seams:` line names a seam,
+that exercises the real bug pattern; for a builder subagent, only where its brief names a test seam,
 otherwise the red loop's output is the proof; a missing seam is a finding to report. Watch it fail,
 fix, watch it pass, then re-run the original red loop on the un-minimised scenario. Then run `falsify`.
 
