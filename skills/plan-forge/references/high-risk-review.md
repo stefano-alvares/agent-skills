@@ -1,10 +1,10 @@
 # High-risk review (plan-forge, high-risk mode)
 
-Run before cards or code when the plan touches checkout, payments, auth, personal data or a database
+Run before builder briefs or code when the plan touches checkout, payments, auth, personal data or a database
 (a form that stores personal data or adds an endpoint counts; one that posts to an existing endpoint does
 not), or changes 8 or more code files. Time box: 20 minutes. The review prepares his decisions; it settles
 none of them, and silence is never approval. Adapted from gstack's plan-eng-review (Garry Tan, MIT;
-`LICENSE-gstack`) and the Atlas fork of 30 Oct 2026, whose trial on a checkout plan caught an unmerged
+`LICENSE-gstack`) and the studio's own fork of 30 Oct 2026, whose trial on a checkout plan caught an unmerged
 prerequisite, a false premise and a contract test the plan would break.
 
 **Engineering preferences** (tie every recommendation to one): shared code only when callers share
@@ -32,8 +32,8 @@ One line each, `REALITY: <row> pass|finding <summary> <file:line>`:
 `premise-table` (every factual claim verified, false or unverified, with a receipt), `already-done` (none
 of it already landed), `surface-check` (each flag, API or command exists: run `--help`, read the types),
 `binding-decisions` (decided.md lines the plan must respect), `numbers` (every estimate has a basis),
-`deferred-asks` (everything in his words is in the plan or under NOT in scope), `card-count` (cards and
-what each extra card costs).
+`deferred-asks` (everything in his words is in the plan or under NOT in scope), `chunk-count` (chunks and
+what each extra chunk costs).
 
 ## 3. Four sections, in order
 
@@ -73,4 +73,4 @@ update the plan, and add a dated line to `docs/crew/decided.md`.
 
 Scope challenge with REALITY lines; sections 1 to 4 with a disposition per finding (fixed in plan,
 ledger entry, or rejected with a reason); NOT in scope; failure modes (no test and no error handling and
-silent = critical gap); card plan; test plan; ledger; defaults; unresolved decisions.
+silent = critical gap); chunk plan; test plan; ledger; defaults; unresolved decisions.

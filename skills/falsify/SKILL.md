@@ -24,10 +24,10 @@ Misses cluster on the undo path, the negative path and the second file. Check th
 Take the strongest one available:
 
 1. **Run it.** Tests, build, typecheck, the endpoint from a shell, the page rendered (Hermes:
-   `node ~/.hermes/tools/shots/shots.cjs <url> <out> <routes>`; Claude Code: a browser screenshot at
+   `node ~/.agents/tools/shots/shots.cjs <url> <out> <routes>`; Claude Code: a browser screenshot at
    desktop and phone width).
 2. **A fresh-context check.** For anything substantial, hand the spec and the diff to someone who did
-   not write it (a subagent, or Argus on the board) and ask what breaks.
+   not write it (the evaluator subagent: read-only, fresh context) and ask what breaks.
 3. **A hand trace, only if you cannot run or dispatch.** Take a concrete input and predict the output
    line by line along the critical path. This is the weakest form. Mark it as a trace in the report.
 
@@ -55,9 +55,10 @@ For every test the claim rests on:
 1. **Mutate.** Name the one-line source change that should make it fail. Where that is cheap, apply it,
    run the test, confirm it goes red, and revert. A test that stays green under the mutation asserts
    the call you made, not the behaviour you meant. Rewrite it.
-   Read-only role (reviewer): `cp -cR <repo> ~/.hermes/profiles/reviewer/cache/scratch/mut-<card>`
-   (APFS clone, fast, node_modules included), apply the mutation there, run the test, delete the clone.
-   Never mutate the repo under review. Builders mutating in place: `cp <file> <scratch>/<name>.orig`,
+   Read-only role (checker or evaluator): `cp -cR <repo> "$TMPDIR/mut-<slug>"` (APFS clone, fast,
+   node_modules included), apply the mutation there, run the test, delete the clone.
+   Never mutate the repo under review. A git worktree's `.git` is a file that points at the shared gitdir, so
+   never run `git` inside a clone of a worktree: it reads and refreshes the real worktree's index. Builders mutating in place: `cp <file> <scratch>/<name>.orig`,
    mutate, run, `cp` it back (git restore and checkout are denied), then confirm `git diff --stat`
    matches what it was before.
 2. **Doubles.** If it uses a mock, stub, fake or in-memory store, name one real behaviour the double
@@ -70,12 +71,20 @@ For every test the claim rests on:
 ## 4. Check the usual failure classes
 
 - **Superficially correct:** hardcoded expected values, swallowed errors, stubs returned as results.
-- **Drift:** re-read the original request and the card. Tick each requirement against the output.
-- **Scope creep:** machinery nobody asked for. Cut it or list it.
+- **Drift:** re-read the original request and the brief or batch file. Tick each requirement against
+  the output.
+- **Scope creep:** machinery nobody asked for. Cut it or list it. Splitting a unit the change touched so it
+  stays inside the limits is not scope creep; a new option, wrapper or layer is.
+- **Shape:** in a repo with `docs/crew/health-floor.json`, run
+  `node ~/.agents/tools/health/health.mjs . --check-floor --only=shape,duplication` and paste the FLOOR lines.
+  A WORSE line is a must-fix: the change made the code harder to read than it found it.
 - **Docs versus source:** every string or value the output documents must match the file that emits
   it. Cite file:line.
 - **The check itself:** a grep or test can pass while proving nothing. Anchor the exact expected string
   and read the matches. Count the steps a sequence test asserts.
+- **Coverage claims** ("all 17 repos", "every file"): recount with a second, independent method before
+  saying "all". The method that did the work shares its blind spot: a shell `$(find ...)` loop splits
+  paths with spaces and skips them without an error.
 
 ## 5. Findings, ranked
 
@@ -92,11 +101,12 @@ ACCEPTED:   <finding, and why it is out of scope or safe>
 
 Apply the must-fixes and re-run the signal from step 1. A fix you did not re-run is a new unreviewed
 change. Re-run once after fixes. If a must-fix remains, report it; do not start a third pass. In a
-read-only role (Argus), report the repair instead of making it.
+read-only role (a checker or evaluator), report the repair instead of making it.
 
 ## Required completion report
 
-Never report "done", "green" or a test count on its own. Fill all three:
+Never report "done", "green" or a test count on its own. A count is valid only for the files as they were when it ran: any
+edit after the run (even test data or a seed) voids it, so run again before you quote it. Fill all three:
 
 - **Verified:** each command you ran, with the lines of output that matter (counts, the red-then-green
   mutation results).
@@ -106,20 +116,17 @@ Never report "done", "green" or a test count on its own. Fill all three:
 An empty Unverified line is a claim that the doubles model reality completely. Write that claim out or
 fill the line. Report in the `brutal-honesty` register: failures first.
 
+In Stefano's report (Result / Checks run / Not verified / Blockers / Learned), Verified fills **Checks
+run**, and Unverified surface plus Not run fill **Not verified**.
+
 ## Calibrate
+
+Break only the tests for behaviour this change touched: one mutation per changed rule, not one per test in
+the suite. Stop break-runs at about 10 minutes and list the rest as "named only". A suite that grows faster
+than the code it covers is scope creep: say so in the report.
 
 A throwaway script gets one run and a sibling glance. Auth, payments, data and anything a client sees
 get the full pass, with a fresh-context check. Never skip to zero on anything that ships.
-
-## Common mistakes
-
-| Mistake | What it looks like |
-|---|---|
-| Scanning only the file you edited | The sibling lives in the migration, the route or the caller |
-| Treating the mock as neutral | The double decides which bugs any test can reach |
-| A test count as proof | Nothing about a count says the suite could fail |
-| Naming a mutation but never running it | The test may still be green under it |
-| Stopping at the happy path | The skipped sibling is usually the negative or undo path |
 
 ## When not to use
 

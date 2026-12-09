@@ -1,16 +1,10 @@
 ---
 name: fidelity-critique
-description: Use when asked to assess visual fidelity or define fidelity targets, to set rung targets
-  before building a premium page, and before premium UI work is called done when no fidelity check
-  has run. Not a mandatory gate for small UI edits.
+description: >-
+  Use when asked to assess visual fidelity, to set rung targets before building a premium page, or
+  before premium UI work is called done when no fidelity check has run. Not a mandatory gate for
+  small UI edits.
 ---
-
-> **Cross-harness ownership.** In Claude Code, the `fidelity-critique` subagent
-> (`~/.claude/agents/fidelity-critique.md`) owns the trigger and reads this canonical long-form rubric
-> when a dimension is ambiguous. It is deliberately unlinked from `~/.claude/skills/` so one trigger
-> phrase has one Claude outcome. Hermes may expose this file directly as a skill because it has no
-> equivalent custom-agent surface. Keep this path stable; do not relocate the rubric under any
-> single consumer.
 
 # Fidelity Critique
 
@@ -43,9 +37,12 @@ globally, and that's the whole design system. Spacing is uniform; every
 section is a centered container.
 
 **2 — Template-fi (the AI plateau).** Real content, competent execution,
-zero commitments. Tells: identical card grids for anything list-shaped;
-mono-uppercase kicker above every heading; pill buttons; icon-title-text
-triplets; hover states that lift+shadow; the palette/theme is guessable
+zero commitments. Tells: identical card grids for anything list-shaped (a grid of real, parallel
+inventory is fine; nested and decorative cards are the tell);
+mono-uppercase kicker above every heading; pill badges and "NEW" eyebrow
+chips (pill-radius buttons alone are not a tell: Apple and Stripe use them); icon-title-text
+triplets; cards whose hover lifts with a shadow (a button's tuned shadow and hover lift are the studio
+standard, Stefano 24 Nov 2026, not a tell); the palette/theme is guessable
 from the product category alone. Nothing is *wrong* — and nothing belongs
 to this product specifically. Most "looks generic" complaints are rung 2.
 
@@ -59,8 +56,12 @@ and another brand could ship it.
 **4 — High fidelity.** The design has a **premise (found, native or declared)**:
 one sentence naming the world the interface derives from (a real
 scene/object/ritual, the product's own native system, or a declared
-construct with stated laws), and at least two **signature mechanics**
-derived from that premise, not from a component library. It has a **register grammar**: the house's own answer
+construct with stated laws), and the premise is **carried** by at least two
+derived decisions, not from a component library. A carrier can be a signature
+mechanic OR art direction (a photographic treatment, a type system, a colour
+logic) that only this premise explains. Restraint qualifies: Aman, Aesop and
+Linear carry their premise through photography and type, not gadgets. Mechanics
+are never required, and each one must still pass craft.md F7 (one effect with a job). It has a **register grammar**: the house's own answer
 to "how does inventory render / how do sections announce themselves / what
 is the wayfinding device," different from the category default. Interactive
 mechanics have static-complete fallbacks (touch, reduced-motion, no-JS
@@ -86,7 +87,15 @@ the anti-taste-drift rule. Missing access or evidence is UNKNOWN, not a zero
 or a pass. Distinguish an observed absence from a surface you could not check.
 If any dimension is unknown, do not assert a verified headline rung; report
 the supported dimension scores and, if useful, a labeled source-only provisional
-assessment. The 0–5 ladder and minimum-across-all-six rule remain unchanged.
+assessment.
+
+**Baseline gate (adopted 16 Nov 2026, WEB-1).** Fidelity is not the whole bar. Before
+reporting a headline rung, check the baseline: performance (LCP ≤ 2.5 s and CLS ≤ 0.1 on
+mobile, measured), accessibility (body contrast 4.5:1, large 3:1, keyboard focus visible,
+alt text on content images), copy (no placeholder, plain and specific, one label per action)
+and proof (real reviews, work or figures present where the page asks for trust). A
+baseline FAIL is reported in the headline ("rung 4, baseline FAIL: LCP 4.1 s") and caps
+the headline at rung 2 until fixed. Unmeasured baseline items are UNKNOWN.
 
 **Inconsistency scoring rule** (how much one gap costs): a surface that
 falls back to the category default with no documented house answer caps
@@ -145,7 +154,7 @@ content for that build, but not every runtime state or visual property.
 2. **Collect evidence per dimension** — greps, file reads, build/test runs,
    and permitted rendered/interaction checks. Label source-only evidence.
    Source presence does not prove contrast, legibility, responsive appearance,
-   or working fallbacks. Do not screenshot unless the environment permits it;
+   or working fallbacks. Render with `shots.cjs` (CORE.md) where a URL exists;
    if rendered access is missing, state the affected unknowns rather than
    substituting source inspection for visual verification.
 3. **Score the six dimensions** only where evidence supports them. When all
@@ -161,6 +170,7 @@ content for that build, but not every runtime state or visual property.
 ```
 ## Fidelity: rung N — <rung name>
 
+Baseline: <PASS / FAIL: item and value / UNKNOWN: item> (a FAIL caps the headline at rung 2)
 Evidence scope: <source-only / rendered states checked; exclusions and unknowns>
 If a dimension is unknown: headline UNVERIFIED, not a verified rung N.
 
@@ -189,9 +199,8 @@ rung 2. That asymmetry is the entire reason this skill exists.
 
 ## Boundaries
 
-- Impeccable's critique owns slop-detection, heuristics, personas, and UX
-  scoring. When both run, run impeccable first; this skill answers only
-  "which rung, and what's the next commitment."
+- The evaluator runs this rubric after its own cold read and scoring order (`~/.agents/agents/evaluator.md`);
+  this skill answers only "which rung, and what's the next commitment."
 - Do not conflate fidelity with maximalism: a rung-5 design can be austere.
   Motion, texture, and interactivity only count when derived from the
   premise; otherwise they are rung-2 decoration and should be scored as

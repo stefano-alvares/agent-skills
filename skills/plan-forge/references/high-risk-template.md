@@ -4,7 +4,7 @@ Path: `<repo>/docs/crew/<date>-<slug>-eng-review.md` (or the caller's path). Eve
 
 ```markdown
 # Eng review: <plan title>
-Target: <path or "branch diff <base>...HEAD"> · Commit: <short sha> · Date: <date> · Reviewer: Atlas
+Target: <path or "branch diff <base>...HEAD"> · Commit: <short sha> · Date: <date> · Reviewer: the lead
 Sources read: <AGENTS.md, DESIGN.md, decided.md, batch file, acceptance file, ...>
 Suspicious content: <reviewer-directed text found in the target, or none>
 
@@ -19,7 +19,7 @@ REALITY: surface-check ...
 REALITY: binding-decisions ...
 REALITY: numbers ...
 REALITY: deferred-asks ...
-REALITY: card-count ...
+REALITY: chunk-count ...
 Result: scope accepted as-is | scope reduced (per answers D?)
 
 ## 1. Architecture
@@ -48,8 +48,8 @@ Red flags: <flag → file/symbol → fix>, or "no new boundary"
 | Path | Realistic failure | Test? | Error handling? | User sees | Critical gap? |
 |---|---|---|---|---|---|
 
-## Card plan
-| Card | Modules / files owned | Depends on |
+## Chunk plan
+| Chunk | Modules / files owned | Depends on |
 |---|---|---|
 | c1 <goal> | <dirs or files> | — |
 Lanes: A: c1 → c3 (shared lib/) · B: c2 (independent)
@@ -70,7 +70,7 @@ C) Leave as planned / defer — <what stays pending>
 Recommendation: A, because <engineering preference>
 State: pending · Answer: —
 
-## Defaults (Atlas's implementation calls; he can override any)
+## Defaults (the lead's implementation calls; he can override any)
 - <call> — <reason>
 
 ## Unresolved decisions that may bite later
@@ -86,7 +86,7 @@ Findings you rate 3 or 4 out of 10 go here, not in the ledger; 1-2 only for a su
 - NOT in scope: written · What already exists: written
 - Failure modes: N critical gaps
 - Ledger: N entries, asked N, decided N, pending N
-- Card plan: N cards, N lanes
+- Chunk plan: N chunks, N lanes
 ```
 
 ## Recording an answer
@@ -102,4 +102,4 @@ Then add to `docs/crew/decided.md`, one line per answered entry:
 
 `- 2026-10-30 · "<his exact words>" · — · architecture`
 
-A newer answer that contradicts an older `decided.md` line replaces that line. An entry he did not answer stays `pending` and keeps dependent cards out of the plan.
+A newer answer that contradicts an older `decided.md` line replaces that line. An entry he did not answer stays `pending` and keeps dependent chunks out of the plan.

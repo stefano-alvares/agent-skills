@@ -1,6 +1,6 @@
 ---
 name: logic-map
-description: "Use when starting an app, a big feature or a process and the design should be right before the work; when Stefano wants to see or approve a plan; or when comparing what he wants with what is built. Maps his wanted outcomes into scenarios (flows with a check), the rules each part must guarantee and who owns each, then draws them on a Floorplan map he can read. Also for debugging against the scenarios, checking a spec against drifted code, onboarding, or 'map the logic' / 'what are the systems here'. Run before plan-forge. Skip for a single-file change with no new rule."
+description: "Use when starting an app or process, or work touching a database, auth, payments or personal data, and the design should be right before the work; when Stefano wants to see or approve a plan; or when comparing what he wants with what is built. Maps his wanted outcomes into scenarios (flows with a check), the rules each part must guarantee and who owns each, then draws them on a Floorplan map he can read. Also for debugging against the scenarios, checking a spec against drifted code, onboarding, or 'map the logic' / 'what are the systems here'. Run before plan-forge. Skip for a single-file change with no new rule."
 ---
 
 # Logic Map
@@ -89,13 +89,24 @@ The check is what turns the map into desired against actual:
   so in the report.
 
 **The check must cross every boundary in the chain.** A scenario checked only through its pure functions
-can say met while the link between the screen and the server is broken (pilot, 3 Nov 2026: a renamed query
+can say met while the link between the screen and the server is broken (a renamed query
 parameter stayed "met"). Prefer one check that drives the scenario through its entry point (the route
 handler with I/O stubbed, the CLI command, the page), and give each step that the check does not cross a
 `probe`. `validate` names the steps nothing covers; treat that warning as a gap, not noise. Steps on an
 outside service (`"external": true`) are exempt.
 
 Rules can carry a check too; a failing one shows "Rule broken" under Review.
+
+- **`covered_by` must be a substring of the scenario's `check.run`.** Write it as the check names the file
+  (`e2e/home.spec.ts`, not `web/e2e/home.spec.ts`), or the "no probe" warning stays.
+- **A rule suite that needs a clean database runs alone.** `check` runs every rule check after the
+  scenarios, so an end-to-end check that writes data turns the rules "broken" falsely. Run the rules once on
+  a fresh database (`check <root> none`), then each scenario on its own reset with
+  `SCENARIOS_SKIP_RULES=1`.
+- **A planned rule gets no `check` until its test file exists.** A shared suite passes without it and the
+  map shows "holds" for a rule nothing tests.
+- **Prune before you add.** When a map predates the specs, read the decisions and the code first and
+  remove parts whose files never existed; he approves from this picture, and a stale part reads as a plan.
 
 ## Phase 5: Attack the map before it becomes code
 
@@ -127,14 +138,14 @@ and taste. Record rejected splits with one-line reasons in the batch file.
 
 ## When it runs, and what Stefano sees
 
-- **Before building** (new app, new process, big feature): make a Floorplan **blueprint** from the brief
+- **Before building** (new app or process; database, auth, payments or personal-data work): make a Floorplan **blueprint** from the brief
   (`floorplan` skill, blueprint path; in Claude Code read `~/.agents/skills/floorplan/SKILL.md`
   directly, since the skill is vendored for Hermes), write `scenarios.json` with every scenario at status `planned`,
   `validate`, `sync`, and open the map for him: `node ~/.agents/skills/floorplan/scripts/open.mjs
   <root>` (local), or attach a screenshot of the Flows list and Review. **Wait for his OK** on the map
-  before building: this is the one approval gate he chose for planning (2 Nov 2026). Big means a new app,
-  site or process; work touching checkout, payments, auth, personal data, a database or 8+ code files;
-  or a new user-facing flow across 2 or more parts. It runs after `ship-spec` and before `plan-forge`. Everything else (quick and light work inside existing flows) skips the map.
+  before building: this is the one approval gate he chose for planning. It applies to
+  a new app or process, or any work touching a database, auth, payments or personal data. It runs after `ship-spec` and before `plan-forge`.
+  Everything else skips the map, website redesigns and multi-file work inside existing flows included.
 - **After building** (every round that touched a mapped area): refresh the map from code (`refresh.mjs`,
   or `--from-code` for the first build from a blueprint), mark recent work (`recent.mjs` and
   `recent-work.json`, one task per thing he asked for), then `check` and `sync`. Paste the `report` table
@@ -143,7 +154,7 @@ and taste. Record rejected splits with one-line reasons in the batch file.
   steps are the chain, the first failing step is the first bracket.
 
 After every change to `scenarios.json` or the map: `validate`, then `sync`. Commit `scenarios.json` and
-the Floorplan sources on the crew branch.
+the Floorplan sources on the work's `feature/` or `fix/` branch.
 
 ## Budgets
 

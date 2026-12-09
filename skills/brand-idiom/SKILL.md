@@ -12,9 +12,9 @@ description: >-
 
 # Brand Idiom
 
-> **Builder mode.** If you are implementing a card that already names the idiom, do not run the
+> **Builder mode.** If your brief or the project's DESIGN.md already names the idiom, skip the
 > full 1-3-1 walk. Read only step 4 (the fallback contract) and step 6 (the implementation contract), and
-> build inside the named idiom. Run the full walk only when the card asks you to choose or change the idiom.
+> build inside the named idiom. Run the full walk only when the brief asks you to choose or change the idiom.
 
 Generic elements are answers copied from other websites. An idiom-derived
 element is an answer taken from the brand's own world: not "a toggle
@@ -33,7 +33,7 @@ decoration as an answer.
 
 ## Step 0: identify the idiom (the right -ism for THIS brand)
 
-Reuse an idiom already approved in the handoff; do not reopen an approved
+Reuse an idiom already approved in DESIGN.md or the brief; do not reopen an approved
 direction. Otherwise, before any element work, name the brand's **native
 idiom**: the world where the product's substance already lives. This is a finding, not a
 style choice — it must be defensible from the brand's actual facts
@@ -81,6 +81,8 @@ gauge; they touch returns, reference numbers, files. Discriminator:
 a dial or meter in the user's real hands → instrument; a reference
 number or file → archival.
 
+The premise sentence must pass two checks. It still holds in the next state (the inner pages, the contact form, the confirmation; not only the hero). And it rules out at least one thing you would otherwise do; a premise written to justify a choice already made filters nothing. Clean, modern, sleek, minimal and premium are never character words: they describe every template. (Adapted from charles-unslop, CC BY 4.0.)
+
 Write the choice as one sentence naming the world and the evidence:
 "This brand's substance is X, handled by Y, in world Z — therefore the
 idiom is W." If two families are defensible, note both and run the
@@ -89,9 +91,6 @@ reveal which one carries. A brand may keep ONE
 secondary idiom for a bounded surface (e.g. archival idiom inside a
 physical-object house for its provenance pages) — but name the boundary,
 or drift follows.
-
-If the project already has a committed premise/direction in DESIGN.md,
-that decision wins; your job is only to derive within it.
 
 The premise can be found (an object or convention that already exists),
 native (the product's own system, such as a terminal or a ledger of its
@@ -108,7 +107,7 @@ fidelity-critique rung 4: "a premise (found, native or declared)".
    "the moment before the thing is present." The generic element is one
    answer to the job; you need the idiom's answer.
 
-2. **Pick the source — found or built.** Two source types, both legal:
+2. **Pick the source — found, built or imagined.** Three source types, all legal:
 
    **Found sources**: objects, artifacts, or conventions that already
    perform this job in the idiom's world. A dealer's room has lamps,
@@ -123,7 +122,8 @@ fidelity-critique rung 4: "a premise (found, native or declared)".
    organizing system that no real room contains. Star stones show a
    star figure, and stars form systems, therefore a collection of star
    stones can render as an orrery: each room an orbital system whose
-   own data (count, kind) drifts in orbit around the gem. A roastery's
+   own data (count, kind) settles into orbit around the gem and rests
+   within 5 seconds. A roastery's
    roast curve can become the navigation spine; a foundry's glyphs can
    populate a specimen sheet that IS the index. Built systems are the
    distinctiveness ceiling — nobody else can have your orrery — and
@@ -220,11 +220,11 @@ star stones one at a time under a single point light"):
 |---|---|---|---|
 | Theme toggle | flip a binary state | the room's lamp | the room is lit or dark, therefore the control IS the lamp: a dot that slides to the lit end and glows |
 | Product card grid | arrange inventory | dealer's gem tray | stones sit in recessed velvet wells under one lamp, therefore stones near the pointer ignite and distant ones rest dim |
-| Infinite carousel | rotate featured items | scrolling accession ledger | a register is read line by line, therefore it scrolls like a ledger, pauses under the hand, never accelerates |
+| Auto-rotating carousel | show featured items in turn | the accession ledger | a register is opened at an entry and read line by line, therefore on arrival the ledger turns to the featured entry and comes to rest there within 5 seconds, on its static state; further lines turn only under the visitor's hand (swipe, arrow, key), never on a timer |
 | Primary button | commit an action | engraved brass plate | an engraved plate is pressed into, therefore the CTA recesses and tilts under the finger, max a few degrees |
 | Scroll progress | show position | margin tally | an archivist tallies rooms in the margin, therefore a hairline rail with a gold tick marks the current room |
 | Status badge | mark an object's state | wax seal / filed stamp | sold pieces are filed, therefore they rest desaturated with a small rotated seal, not a colored pill |
-| Collection overview | show the archive's structure | BUILT: the orrery | star stones are stars and stars form systems, therefore each room is an orbital system whose count and kind drift in orbit around its gem — still ignited by the same lamp |
+| Collection overview | show the archive's structure | BUILT: the orrery | star stones are stars and stars form systems, therefore each room is an orbital system whose count and kind settle into orbit around its gem within 5 s and then rest, moving again only under the visitor's hand — still ignited by the same lamp |
 
 **Terminal idiom** (a CI/devtool: "the product's real home is the
 terminal where its users already live"):
@@ -262,7 +262,9 @@ source seems obvious.
   by itself (an orbit, a ledger scroll, a blinking cursor) is allowed
   only when the idiom says the world moves without the visitor, it is
   documented as a named exception, and it freezes complete under
-  reduced motion.
+  reduced motion. It also stops by itself within 5 seconds (WCAG 2.2.2),
+  ending on its static state; a longer loop needs a decided.md exception
+  with a pause control (Stefano, 16 Nov 2026).
 - **Conversion surfaces stay legible.** A mechanic may reward attention
   (ignite, sharpen, glow) but never withhold information a buyer needs —
   price, title, and status are readable in the rest state, always.
