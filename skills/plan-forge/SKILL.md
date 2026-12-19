@@ -13,6 +13,8 @@ Step two of two. `ship-spec` says what ships and when it is done; plan-forge say
 It turns the spec into a locked plan ordered by dependency and risk. Standing rules: evidence only,
 done-checks runnable, every ask lands in a bucket, deviations said out loud.
 
+A creative concept, new composition or change to the visitor journey is substantial even in one file. Route the brief by judgment before estimating file count.
+
 Skip it for a small change (CORE.md: 1 to 3 files, one obvious design, no data, auth or payments): do it
 and show the check. A plan for that is theatre.
 

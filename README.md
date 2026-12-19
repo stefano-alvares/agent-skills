@@ -1,6 +1,6 @@
 # agent-skills
 
-My own [Agent Skills](https://code.claude.com/docs/en/skills) for Claude Code, Hermes and pi: 14 skills for
+My own [Agent Skills](https://code.claude.com/docs/en/skills) for Claude Code, Hermes and pi: 16 skills for
 building software and frontends with an agent. Skills I use only for my studio's client work stay private.
 Third-party skills are not vendored here (see [Third-party skills](#third-party-skills)).
 
@@ -25,6 +25,8 @@ define what ships, plan from evidence, test against reality, and refuse to call 
 | | **design-ban-audit** | Mechanical grep audit for generic-AI design tells, plus a project's own bans. Returns file:line hits and a PASS/FAIL verdict. |
 | | **fidelity-critique** | Grades UI on a low-fi to high-fi ladder with cited evidence, and names the next commitment. |
 | The system itself | **skill-intake** | Evaluates a proposed change to the agent harness before it lands. |
+| Running a feature | **feature-loop** | Opt-in. Takes one approved feature from request through a working slice, Crew execution, evidence and the furthest release step it is allowed. Resumes an open batch. |
+| | **crew** | Opt-in. Dispatches independent plan-forge tasks in parallel, recovers interrupted workers and folds their evidence into the Feature Loop batch. |
 
 Each skill's own `description` says when it fires.
 
@@ -32,8 +34,9 @@ Each skill's own `description` says when it fires.
 
 | Path | What it is |
 |---|---|
-| `skills/` | The 14 skills above. |
+| `skills/` | The 16 skills above. |
 | `tools/design-ban-audit/audit.sh` | The grep audit that `design-ban-audit` runs. |
+| `tools/crew/`, `tools/kit/batch-status.mjs`, `tools/ledger/append.mjs`, `scheduled/runner.md` | The checks and the runner that `crew` and `feature-loop` call: task checks, the next-action decider, batch status blocks and ledger lines. |
 | `archive/` | Retired skills. Nothing loads from here. |
 | `docs/` | Older batch notes and skill evaluations. |
 

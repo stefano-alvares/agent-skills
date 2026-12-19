@@ -21,6 +21,8 @@ grammar, a rule that bans a familiar pattern. This skill forces those
 decisions to be found (or found missing) in the code, so the critique never
 runs on vibes.
 
+For creative acceptance record the minimum of all six dimensions on the actual revision. After repairs reassess affected dimensions from fresh frames. Carry forward an unchanged score only when the cited evidence remains valid. Missing evidence leaves acceptance pending. A repair verdict cannot by itself raise the rung.
+
 ## The ladder
 
 Score the target 0–5 where evidence supports it. Source establishes structural
@@ -146,6 +148,15 @@ content for that build, but not every runtime state or visual property.
    Run the project's build + tests if present; a failing design-contract
    test is evidence here.
 
+## Does the change earn its place?
+
+For substantial studio site revisions, give a comparative verdict separately from the six scores. A polished implementation can still lose. Skip this comparison for an isolated fidelity question.
+
+- Inspect matched phone and desktop views of both versions, including adjacent content. Use neutral labels and withhold which one the maker prefers. If the reviewer already knows which is new, disclose that. Only describe a test as blind if it actually was.
+- Before reading the rationale, state what each view communicates, what the visitor can do next and what evidence supports the promise. Recheck the actual interaction, reduced motion and fallback where relevant. Keep observations separate from predicted user behaviour.
+- Compare the gain against displaced content, extra scrolling, competing actions and changes in distinctiveness. Cite the exact moment or detail that earns the space. If an effect vanishes when the caption is removed, explain what the caption contributes.
+- Recommend **keep current** for a tie, regression or rejected premise. Choose **revise** only for a specific fix to a worthwhile idea, **advance** for a demonstrated gain with no material regression, or **unverified** if the comparison is missing. Never treat advance as owner approval. Do not require another design iteration to raise a score on a rejected premise.
+
 ## Procedure
 
 1. **Resolve the target** (page, component, or whole app). Read the
@@ -183,6 +194,7 @@ If a dimension is unknown: headline UNVERIFIED, not a verified rung N.
 | Fallback completeness | n | ... |
 | Coherence & truth | n | ... |
 
+**Comparative verdict (substantial studio revisions only):** <decision, strongest gain, cost, evidence and unknowns>
 **What is already committed:** <2-3 bullets, so wins are protected>
 **The next commitment:** <one paragraph>
 **Drag-downs:** <anything scoring below the mode — the inconsistencies>
